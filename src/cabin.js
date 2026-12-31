@@ -46,7 +46,7 @@ export async function cabin(scene, r) {
     dress(k) { kind = k; for (const f in fr) fr[f].visible = f === k; stick.a.visible = k !== 'spit'; stick.b.visible = k === 'spit'; u.uIn.value.set(COL[k].in); u.uOut.value.set(COL[k].out); },
     hole() { const h = holes[nh++ % 6], t = Math.random(), x = (Math.random() - .5) * .22; h.set(x, mix(-.24, .14, t), mix(-1.06, -.66, t), 1 + Math.random() * 5); }, whole() { for (const h of holes) h.w = 0; nh = 0; },
     /** m: how the aircraft is turned (the eye is the middle of the world). */
-    pose(m, q, sx, sy, thr) { u.uM.value.copy(m); su.uI.value.copy(m).invert(); G.matrix.copy(m); G.matrixWorldNeedsUpdate = true; for (const k in stick) stick[k].rotation.set(sy * .24, 0, -sx * .3); lever.rotation.x = mix(.55, -.6, thr); },
+    pose(m, q, sx, sy, thr) { u.uM.value.copy(m); su.uI.value.copy(m).invert(); G.matrix.copy(m); G.matrixWorldNeedsUpdate = true; for (const k in stick) stick[k].rotation.set(sy * .30, 0, -sx * .32); lever.rotation.x = mix(.55, -.6, thr); },
     shade(q) { qi.copy(q).invert(); sl.copy(SUN).applyQuaternion(qi); sc.position.copy(sl).multiplyScalar(2).add(V(0, -.35, -.25)); sc.up.set(Math.abs(sl.y) > .9 ? 1 : 0, Math.abs(sl.y) > .9 ? 0 : 1, 0); sc.lookAt(0, -.35, -.25); sc.updateMatrixWorld(true); u.uShM.value.multiplyMatrices(sc.projectionMatrix, sc.matrixWorldInverse); for (const [m, t] of twins) { t.visible = m.visible; m.updateMatrixWorld(); t.matrix.copy(m.matrixWorld); t.matrixWorldNeedsUpdate = true; } const was = r.getRenderTarget(), xr = r.xr.enabled; r.xr.enabled = false; r.setRenderTarget(rt); r.clear(); r.render(ss, nocam); r.setRenderTarget(was); r.xr.enabled = xr; } };
   C.dress('p51'); return C;
 }
