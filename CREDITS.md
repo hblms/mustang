@@ -11,7 +11,11 @@
 - "BR52" by Ryan.Qin, https://sketchfab.com/3d-models/852f498c26ee457d933f7fbeeb50c8ab, CC BY 4.0, changed
 - "Flakvierling" by PaintedTarget, https://sketchfab.com/3d-models/5f105645388d43e489b3409467d82400, CC BY 4.0, changed
 - "Tiger I" by M1RON, https://sketchfab.com/3d-models/5dde7ae017584613a823784f744935fc, CC BY 4.0, changed
-- Railway, buildings and woods: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
+- "Jeep Willys" by skudgee, https://sketchfab.com/3d-models/a28600c16b9e44bcb160ede0d199180d, CC BY 4.0, changed
+- "Opel Blitz" by TheDutchPotato, https://sketchfab.com/3d-models/19d30236d4e843559f75051dfbef5892, CC BY 4.0, changed
+- "SDKFZ 251" by Applepie68905, https://sketchfab.com/3d-models/f1ef76c3419e49de9360fdcf4973aab3, CC BY 4.0, changed
+- "Sd.Kfz. 222" by Arbuzz747, https://sketchfab.com/3d-models/e44b183694e042a6b78ff8b57f8701f4, CC BY 4.0, changed
+- Railway, roads, buildings and woods: © OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
 - Aerial photographs: Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (DOP40), CC BY 4.0, changed
 - Heights: Terrain Tiles on AWS (Mapzen): SRTM, EU-DEM (produced using Copernicus data and information funded by the European Union)
 - Sounds, Freesound, CC0: 239138, 418385, 425268, 387924, 245372, 140726, 186956, 95058, 80500
