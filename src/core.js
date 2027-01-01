@@ -4,7 +4,8 @@ export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (x
 /** What this device can carry: 0 a headset or a phone, 1 a computer. */
 export const HEAD = /OculusBrowser|Quest|Pico/i.test(navigator.userAgent), TOUCH = !HEAD && matchMedia('(pointer: coarse)').matches, RICH = !HEAD && !TOUCH;
 const TYPES = { Float32Array, Int8Array, Uint8Array, Uint16Array, Uint32Array }; const head = {};
-export const bytes = async (n) => { const r = await fetch('assets/' + n); if (!r.ok) throw Error(n); return r; };
+/** A file, whole. A connection that goes silent for eight seconds is dropped and asked again, up to four times. */
+export const bytes = async (n) => { for (let k = 0; ; k++) { const stop = new AbortController(); let w = setTimeout(() => stop.abort(), 8000); try { const r = await fetch('assets/' + n, { signal: stop.signal }); if (!r.ok) throw Error(n); const rd = r.body.getReader(), got = []; for (;;) { const { done, value } = await rd.read(); if (done) break; got.push(value); clearTimeout(w); w = setTimeout(() => stop.abort(), 8000); } return new Response(new Blob(got)); } catch (e) { if (k > 2) throw Error(n); await new Promise((f) => setTimeout(f, 400 + 900 * k)); } finally { clearTimeout(w); } } };
 export const load = async (f = 'shapes.bin') => { const r = await bytes(f), buf = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n = new DataView(buf).getUint32(0, true); const H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), start = 4 + n + (4 - n % 4) % 4; for (const k in H) head[k] = { ...H[k], buf, start }; };
 export const raw = (n, k) => { const o = head[n], h = o[k]; return new TYPES[h[0]](o.buf, o.start + h[1], h[2]); };
 /** nor holds the direction and, as its fourth number, how open the point is to the sky. */
